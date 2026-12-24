@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="লিপিছবি" />
+  <title>লিপিছবি — বাংলা পোস্টার ও টেক্সট স্টুডিও</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+  <!-- বাংলা ও আরবি ফন্ট: SolaimanLipi, Hind Siliguri, Noto Sans/Serif Bengali, Amiri -->
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Native Splash Screen -->
+  <div id="splashScreen" class="splash-screen" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-icon-ring">
+        <img src="./icons/icon-192.svg" alt="লিপিছবি" width="76" height="76" />
+      </div>
+      <h1>লিপিছবি</h1>
+      <p>অফলাইন পোস্টার ও টাইপোগ্রাফি স্টুডিও</p>
+      <div class="splash-loader"></div>
+    </div>
+  </div>
+
+  <!-- PWA Update Snackbar -->
+  <div id="updateBanner" class="update-banner hidden" role="status">
+    <span>নতুন আপডেট প্রস্তুত। কাজ অক্ষত থাকবে।</span>
+    <button id="btnApplyUpdate" class="m3-btn m3-btn-filled m3-btn-sm">আপডেট</button>
+  </div>
+
+  <!-- HOME SCREEN (Android Material 3) -->
+  <section id="homeScreen" class="screen active">
+    <header class="m3-topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.svg" alt="" width="36" height="36" class="brand-logo" />
+        <div class="brand-text">
+          <h1>লিপিছবি</h1>
+          <span>অফলাইন ডিজাইন স্টুডিও</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnInstallApp" class="m3-btn m3-btn-tonal m3-btn-sm hidden">ইনস্টল করুন</button>
+        <button id="btnThemeHome" class="m3-icon-btn" aria-label="থিম পরিবর্তন">
+          <svg id="themeIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button id="btnSettings" class="m3-icon-btn" aria-label="সেটিংস">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="home-scroll">
+      <!-- Android Hero Card -->
+      <div class="hero-card">
+        <div class="hero-info">
+          <span class="hero-chip">PWA নেটিভ এক্সপেরিয়েন্স</span>
+          <h2>চোখজুড়ানো বাংলা পোস্টার বানান</h2>
+          <p>সুলাইমান লিপি ফন্ট, গ্রেডিয়েন্ট, শ্যাডো, স্ট্রোক ও ছবি ইম্পোর্ট সহ সম্পূর্ণ অফলাইনে।</p>
+        </div>
+        <button id="btnNewDesign" class="m3-btn m3-btn-white">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          নতুন ডিজাইন
+        </button>
+      </div>
+
+      <!-- Canvas Size Presets -->
+      <div class="section-header">
+        <h3>দ্রুত ক্যানভাস সাইজ</h3>
+      </div>
+      <div class="size-strip">
+        <button class="size-chip-card" data-w="1080" data-h="1080" data-label="1:1 পোস্ট">
+          <span class="ratio-preview r-1-1"></span>
+          <strong>1:1</strong>
+          <small>পোস্ট</small>
+        </button>
+        <button class="size-chip-card" data-w="1080" data-h="1350" data-label="4:5 পোস্টার">
+          <span class="ratio-preview r-4-5"></span>
+          <strong>4:5</strong>
+          <small>পোস্টার</small>
+        </button>
+        <button class="size-chip-card" data-w="1080" data-h="1920" data-label="9:16 স্টোরি">
+          <span class="ratio-preview r-9-16"></span>
+          <strong>9:16</strong>
+          <small>স্টোরি</small>
+        </button>
+        <button class="size-chip-card" data-w="1280" data-h="720" data-label="16:9 ব্যানার">
+          <span class="ratio-preview r-16-9"></span>
+          <strong>16:9</strong>
+          <small>ব্যানার</small>
+        </button>
+        <button class="size-chip-card" data-w="1240" data-h="1754" data-label="A4 নোটিশ">
+          <span class="ratio-preview r-a4"></span>
+          <strong>A4</strong>
+          <small>নোটিশ</small>
+        </button>
+      </div>
+
+      <!-- Recent Projects -->
+      <div class="section-header">
+        <h3>সাম্প্রতিক প্রজেক্ট</h3>
+        <span id="projectCount" class="m3-badge">0</span>
+      </div>
+      <div id="recentProjectsList" class="projects-grid"></div>
+
+      <!-- iOS Install Hint -->
+      <div id="iosInstallCard" class="ios-card hidden">
+        <strong>iPhone-এ অ্যাপ হিসেবে যুক্ত করুন</strong>
+        <p>Safari-এর নিচে <b>Share</b> আইকনে ট্যাপ করে <b>"Add to Home Screen"</b> নির্বাচন করুন।</p>
+        <button id="btnDismissIos" class="m3-btn m3-btn-outlined m3-btn-sm">বুঝেছি</button>
+      </div>
+    </main>
+
+    <!-- Android Floating Action Button (FAB) -->
+    <button id="fabNew" class="m3-fab" aria-label="নতুন ডিজাইন">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </section>
+
+  <!-- EDITOR SCREEN -->
+  <section id="editorScreen" class="screen">
+    <header class="editor-appbar">
+      <div class="appbar-group">
+        <button id="btnBackHome" class="m3-icon-btn" aria-label="হোমে ফিরুন">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <input id="projectTitleInput" class="title-input" type="text" value="নতুন ডিজাইন" aria-label="প্রজেক্টের নাম" />
+      </div>
+      <div class="appbar-group">
+        <button id="btnUndo" class="m3-icon-btn" aria-label="আনডু" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button id="btnRedo" class="m3-icon-btn" aria-label="রিডু" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+        </button>
+        <button id="btnResetZoom" class="m3-icon-btn" aria-label="জুম ফিট">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        </button>
+        <button id="btnOpenExport" class="m3-btn m3-btn-filled m3-btn-sm">এক্সপোর্ট</button>
+      </div>
+    </header>
+
+    <!-- Canvas Workspace -->
+    <div id="canvasViewport" class="canvas-viewport">
+      <div id="canvasWrapper" class="canvas-wrapper">
+        <canvas id="mainCanvas"></canvas>
+      </div>
+      <div id="saveStatus" class="status-pill left">সংরক্ষিত</div>
+      <div id="zoomPill" class="status-pill right">100%</div>
+    </div>
+
+    <!-- Bottom Navigation / Tool Dock -->
+    <nav class="m3-bottom-dock" aria-label="এডিটর টুলবার">
+      <button class="dock-btn" data-tool="text">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
+        <span>টেক্সট</span>
+      </button>
+      <button class="dock-btn" data-tool="style">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1" fill="currentColor"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor"/><circle cx="8.5" cy="7.5" r="1" fill="currentColor"/><circle cx="6.5" cy="12.5" r="1" fill="currentColor"/><path d="M12 2a10 10 0 1 0 0 20c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.12a1.64 1.64 0 0 1 1.67-1.67h2A5.55 5.55 0 0 0 22 10.84C22 5.97 17.5 2 12 2z"/></svg></span>
+        <span>স্টাইল</span>
+      </button>
+      <button class="dock-btn" data-tool="effects">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg></span>
+        <span>ইফেক্ট</span>
+      </button>
+      <button class="dock-btn" data-tool="image">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+        <span>ছবি</span>
+      </button>
+      <button class="dock-btn" data-tool="layers">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span>লেয়ার</span>
+      </button>
+      <button class="dock-btn" data-tool="bg">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+        <span>ব্যাকগ্রাউন্ড</span>
+      </button>
+      <button class="dock-btn" data-tool="size">
+        <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></span>
+        <span>সাইজ</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Hidden file inputs -->
+  <input id="imageFileInput" type="file" accept="image/*" hidden />
+  <input id="fontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden />
+
+  <!-- Draggable Bottom Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
+  <div id="bottomSheet" class="m3-bottom-sheet hidden" role="dialog" aria-modal="false">
+    <div id="sheetHandle" class="sheet-drag-zone">
+      <div class="drag-pill"></div>
+      <div class="sheet-head">
+        <h3 id="sheetTitle">টুল</h3>
+        <button id="btnCloseSheet" class="m3-icon-btn" aria-label="বন্ধ করুন">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="sheetContent" class="sheet-body"></div>
+  </div>
+
+  <!-- Android Snackbar Toast -->
+  <div id="toast" class="m3-snackbar hidden" role="status" aria-live="polite"></div>
+
+  <!-- Custom Confirm Dialog -->
+  <div id="confirmOverlay" class="dialog-overlay hidden" role="dialog" aria-modal="true">
+    <div class="m3-dialog">
+      <h3 id="confirmTitle">নিশ্চিত করুন</h3>
+      <p id="confirmMessage"></p>
+      <div class="dialog-btns">
+        <button id="btnConfirmCancel" class="m3-btn m3-btn-outlined">বাতিল</button>
+        <button id="btnConfirmOk" class="m3-btn m3-btn-danger">হ্যাঁ, মুছুন</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
