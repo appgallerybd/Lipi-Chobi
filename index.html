@@ -10,9 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="লিপিছবি" />
   <title>লিপিছবি — বাংলা পোস্টার ও টেক্সট স্টুডিও</title>
   <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
-  <!-- বাংলা ও আরবি ফন্ট: SolaimanLipi, Hind Siliguri, Noto Sans/Serif Bengali, Amiri -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314b8a6'/%3E%3Cstop offset='50%25' stop-color='%230f766e'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23bg)'/%3E%3Cg transform='translate(6,6) scale(0.352)'%3E%3Crect x='44' y='44' width='424' height='424' rx='84' fill='%23ffffff' fill-opacity='0.14' stroke='%235eead4' stroke-opacity='0.45' stroke-width='6'/%3E%3Cpath d='M98 158 V116 Q98 98 116 98 H158' fill='none' stroke='url(%23gd)' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M354 414 H396 Q414 414 414 396 V354' fill='none' stroke='url(%23gd)' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M256 106 L348 258 L296 344 H216 L164 258 Z' fill='%23ffffff'/%3E%3Cpath d='M256 106 V246' stroke='%230f766e' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='252' r='20' fill='%230f766e'/%3E%3Crect x='200' y='362' width='112' height='24' rx='12' fill='url(%23gd)'/%3E%3Cpath d='M256 400 L270 414 L256 428 L242 414 Z' fill='%235eead4'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314b8a6'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3ClinearGradient id='gd' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23bg)'/%3E%3Cg transform='translate(19,19) scale(0.278)'%3E%3Crect x='44' y='44' width='424' height='424' rx='84' fill='%23ffffff' fill-opacity='0.14' stroke='%235eead4' stroke-opacity='0.45' stroke-width='6'/%3E%3Cpath d='M98 158 V116 Q98 98 116 98 H158' fill='none' stroke='url(%23gd)' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M354 414 H396 Q414 414 414 396 V354' fill='none' stroke='url(%23gd)' stroke-width='12' stroke-linecap='round'/%3E%3Cpath d='M256 106 L348 258 L296 344 H216 L164 258 Z' fill='%23ffffff'/%3E%3Cpath d='M256 106 V246' stroke='%230f766e' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='252' r='20' fill='%230f766e'/%3E%3Crect x='200' y='362' width='112' height='24' rx='12' fill='url(%23gd)'/%3E%3Cpath d='M256 400 L270 414 L256 428 L242 414 Z' fill='%235eead4'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,11 +19,31 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Native Splash Screen -->
+  <!-- Splash Screen -->
   <div id="splashScreen" class="splash-screen" aria-hidden="true">
     <div class="splash-inner">
       <div class="splash-icon-ring">
-        <img src="./icons/icon-192.svg" alt="লিপিছবি" width="76" height="76" />
+        <svg viewBox="0 0 192 192" width="76" height="76" style="display:block;border-radius:18px">
+          <defs>
+            <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6"/><stop offset="50%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0b1120"/>
+            </linearGradient>
+            <linearGradient id="spGd" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#fbbf24"/><stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <rect width="192" height="192" rx="42" fill="url(#spBg)"/>
+          <g transform="translate(6,6) scale(0.352)">
+            <rect x="44" y="44" width="424" height="424" rx="84" fill="#ffffff" fill-opacity="0.14" stroke="#5eead4" stroke-opacity="0.45" stroke-width="6"/>
+            <path d="M98 158 V116 Q98 98 116 98 H158" fill="none" stroke="url(#spGd)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M354 414 H396 Q414 414 414 396 V354" fill="none" stroke="url(#spGd)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M256 106 L348 258 L296 344 H216 L164 258 Z" fill="#ffffff"/>
+            <path d="M256 106 V246" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="256" cy="252" r="20" fill="#0f766e"/>
+            <rect x="200" y="362" width="112" height="24" rx="12" fill="url(#spGd)"/>
+            <path d="M256 400 L270 414 L256 428 L242 414 Z" fill="#5eead4"/>
+          </g>
+        </svg>
       </div>
       <h1>লিপিছবি</h1>
       <p>অফলাইন পোস্টার ও টাইপোগ্রাফি স্টুডিও</p>
@@ -38,11 +57,31 @@
     <button id="btnApplyUpdate" class="m3-btn m3-btn-filled m3-btn-sm">আপডেট</button>
   </div>
 
-  <!-- HOME SCREEN (Android Material 3) -->
+  <!-- HOME SCREEN -->
   <section id="homeScreen" class="screen active">
     <header class="m3-topbar">
       <div class="brand">
-        <img src="./icons/icon-192.svg" alt="" width="36" height="36" class="brand-logo" />
+        <svg viewBox="0 0 192 192" width="36" height="36" class="brand-logo" aria-hidden="true">
+          <defs>
+            <linearGradient id="hdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#14b8a6"/><stop offset="50%" stop-color="#0f766e"/><stop offset="100%" stop-color="#0b1120"/>
+            </linearGradient>
+            <linearGradient id="hdGd" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <rect width="192" height="192" rx="42" fill="url(#hdBg)"/>
+          <g transform="translate(6,6) scale(0.352)">
+            <rect x="44" y="44" width="424" height="424" rx="84" fill="#ffffff" fill-opacity="0.14" stroke="#5eead4" stroke-opacity="0.45" stroke-width="6"/>
+            <path d="M98 158 V116 Q98 98 116 98 H158" fill="none" stroke="url(#hdGd)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M354 414 H396 Q414 414 414 396 V354" fill="none" stroke="url(#hdGd)" stroke-width="12" stroke-linecap="round"/>
+            <path d="M256 106 L348 258 L296 344 H216 L164 258 Z" fill="#ffffff"/>
+            <path d="M256 106 V246" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="256" cy="252" r="20" fill="#0f766e"/>
+            <rect x="200" y="362" width="112" height="24" rx="12" fill="url(#hdGd)"/>
+            <path d="M256 400 L270 414 L256 428 L242 414 Z" fill="#5eead4"/>
+          </g>
+        </svg>
         <div class="brand-text">
           <h1>লিপিছবি</h1>
           <span>অফলাইন ডিজাইন স্টুডিও</span>
@@ -51,7 +90,7 @@
       <div class="topbar-actions">
         <button id="btnInstallApp" class="m3-btn m3-btn-tonal m3-btn-sm hidden">ইনস্টল করুন</button>
         <button id="btnThemeHome" class="m3-icon-btn" aria-label="থিম পরিবর্তন">
-          <svg id="themeIcon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
         <button id="btnSettings" class="m3-icon-btn" aria-label="সেটিংস">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -60,7 +99,6 @@
     </header>
 
     <main class="home-scroll">
-      <!-- Android Hero Card -->
       <div class="hero-card">
         <div class="hero-info">
           <span class="hero-chip">PWA নেটিভ এক্সপেরিয়েন্স</span>
@@ -73,46 +111,33 @@
         </button>
       </div>
 
-      <!-- Canvas Size Presets -->
       <div class="section-header">
         <h3>দ্রুত ক্যানভাস সাইজ</h3>
       </div>
       <div class="size-strip">
         <button class="size-chip-card" data-w="1080" data-h="1080" data-label="1:1 পোস্ট">
-          <span class="ratio-preview r-1-1"></span>
-          <strong>1:1</strong>
-          <small>পোস্ট</small>
+          <span class="ratio-preview r-1-1"></span><strong>1:1</strong><small>পোস্ট</small>
         </button>
         <button class="size-chip-card" data-w="1080" data-h="1350" data-label="4:5 পোস্টার">
-          <span class="ratio-preview r-4-5"></span>
-          <strong>4:5</strong>
-          <small>পোস্টার</small>
+          <span class="ratio-preview r-4-5"></span><strong>4:5</strong><small>পোস্টার</small>
         </button>
         <button class="size-chip-card" data-w="1080" data-h="1920" data-label="9:16 স্টোরি">
-          <span class="ratio-preview r-9-16"></span>
-          <strong>9:16</strong>
-          <small>স্টোরি</small>
+          <span class="ratio-preview r-9-16"></span><strong>9:16</strong><small>স্টোরি</small>
         </button>
         <button class="size-chip-card" data-w="1280" data-h="720" data-label="16:9 ব্যানার">
-          <span class="ratio-preview r-16-9"></span>
-          <strong>16:9</strong>
-          <small>ব্যানার</small>
+          <span class="ratio-preview r-16-9"></span><strong>16:9</strong><small>ব্যানার</small>
         </button>
         <button class="size-chip-card" data-w="1240" data-h="1754" data-label="A4 নোটিশ">
-          <span class="ratio-preview r-a4"></span>
-          <strong>A4</strong>
-          <small>নোটিশ</small>
+          <span class="ratio-preview r-a4"></span><strong>A4</strong><small>নোটিশ</small>
         </button>
       </div>
 
-      <!-- Recent Projects -->
       <div class="section-header">
         <h3>সাম্প্রতিক প্রজেক্ট</h3>
         <span id="projectCount" class="m3-badge">0</span>
       </div>
       <div id="recentProjectsList" class="projects-grid"></div>
 
-      <!-- iOS Install Hint -->
       <div id="iosInstallCard" class="ios-card hidden">
         <strong>iPhone-এ অ্যাপ হিসেবে যুক্ত করুন</strong>
         <p>Safari-এর নিচে <b>Share</b> আইকনে ট্যাপ করে <b>"Add to Home Screen"</b> নির্বাচন করুন।</p>
@@ -120,7 +145,6 @@
       </div>
     </main>
 
-    <!-- Android Floating Action Button (FAB) -->
     <button id="fabNew" class="m3-fab" aria-label="নতুন ডিজাইন">
       <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
     </button>
@@ -149,7 +173,6 @@
       </div>
     </header>
 
-    <!-- Canvas Workspace -->
     <div id="canvasViewport" class="canvas-viewport">
       <div id="canvasWrapper" class="canvas-wrapper">
         <canvas id="mainCanvas"></canvas>
@@ -158,7 +181,6 @@
       <div id="zoomPill" class="status-pill right">100%</div>
     </div>
 
-    <!-- Bottom Navigation / Tool Dock -->
     <nav class="m3-bottom-dock" aria-label="এডিটর টুলবার">
       <button class="dock-btn" data-tool="text">
         <span class="dock-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></span>
@@ -191,11 +213,9 @@
     </nav>
   </section>
 
-  <!-- Hidden file inputs -->
   <input id="imageFileInput" type="file" accept="image/*" hidden />
   <input id="fontFileInput" type="file" accept=".ttf,.otf,.woff,.woff2" hidden />
 
-  <!-- Draggable Bottom Sheet -->
   <div id="sheetBackdrop" class="sheet-backdrop hidden"></div>
   <div id="bottomSheet" class="m3-bottom-sheet hidden" role="dialog" aria-modal="false">
     <div id="sheetHandle" class="sheet-drag-zone">
@@ -210,10 +230,8 @@
     <div id="sheetContent" class="sheet-body"></div>
   </div>
 
-  <!-- Android Snackbar Toast -->
   <div id="toast" class="m3-snackbar hidden" role="status" aria-live="polite"></div>
 
-  <!-- Custom Confirm Dialog -->
   <div id="confirmOverlay" class="dialog-overlay hidden" role="dialog" aria-modal="true">
     <div class="m3-dialog">
       <h3 id="confirmTitle">নিশ্চিত করুন</h3>
