@@ -67,7 +67,6 @@ input, textarea, select {
 
 .hidden { display: none !important; }
 
-/* Splash Screen */
 .splash-screen {
   position: fixed;
   inset: 0;
@@ -88,7 +87,6 @@ input, textarea, select {
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(8px);
 }
-.splash-icon-ring img { border-radius: 18px; display: block; }
 .splash-inner h1 { margin: 14px 0 4px; font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; }
 .splash-inner p { margin: 0 0 18px; opacity: 0.85; font-size: 0.96rem; }
 .splash-loader {
@@ -114,7 +112,6 @@ input, textarea, select {
   to { transform: translateX(120%); }
 }
 
-/* Update Banner */
 .update-banner {
   position: fixed;
   top: calc(var(--safe-t) + 10px);
@@ -133,7 +130,6 @@ input, textarea, select {
   font-size: 0.9rem;
 }
 
-/* Screen Transitions */
 .screen {
   position: fixed;
   inset: 0;
@@ -148,7 +144,6 @@ input, textarea, select {
 }
 .screen.active { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
 
-/* Material 3 Buttons */
 .m3-btn {
   border: none;
   border-radius: 999px;
@@ -188,7 +183,6 @@ input, textarea, select {
 .m3-icon-btn:active { background: var(--border); transform: scale(0.9); }
 .m3-icon-btn:disabled { opacity: 0.32; pointer-events: none; }
 
-/* Home Topbar */
 .m3-topbar {
   padding: calc(var(--safe-t) + 10px) max(14px, var(--safe-r)) 10px max(14px, var(--safe-l));
   background: var(--surface-elevated);
@@ -200,12 +194,11 @@ input, textarea, select {
   gap: 8px;
 }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand-logo { border-radius: 10px; }
+.brand-logo { border-radius: 10px; display: block; }
 .brand-text h1 { margin: 0; font-size: 1.24rem; line-height: 1.1; }
 .brand-text span { font-size: 0.78rem; color: var(--text-muted); }
 .topbar-actions { display: flex; align-items: center; gap: 4px; }
 
-/* Home Scroll Area */
 .home-scroll {
   flex: 1;
   overflow-y: auto;
@@ -255,7 +248,6 @@ input, textarea, select {
   border-radius: 999px;
 }
 
-/* Horizontal Size Strip */
 .size-strip {
   display: flex;
   gap: 10px;
@@ -288,7 +280,6 @@ input, textarea, select {
 .r-16-9 { width: 34px; height: 20px; }
 .r-a4 { width: 22px; height: 31px; }
 
-/* Projects Grid */
 .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 @media (min-width: 600px) { .projects-grid { grid-template-columns: repeat(3, 1fr); } }
 .project-card {
@@ -315,7 +306,6 @@ input, textarea, select {
   color: var(--text-muted);
 }
 
-/* Android FAB */
 .m3-fab {
   position: fixed;
   right: max(18px, var(--safe-r));
@@ -335,7 +325,6 @@ input, textarea, select {
 }
 .m3-fab:active { transform: scale(0.92); }
 
-/* Editor Screen */
 .editor-appbar {
   padding: calc(var(--safe-t) + 6px) max(10px, var(--safe-r)) 6px max(6px, var(--safe-l));
   background: var(--surface);
@@ -398,7 +387,6 @@ input, textarea, select {
 .status-pill.left { left: 10px; }
 .status-pill.right { right: 10px; }
 
-/* Material 3 Bottom Dock */
 .m3-bottom-dock {
   background: var(--surface);
   border-top: 1px solid var(--border);
@@ -438,7 +426,6 @@ input, textarea, select {
 .dock-btn.active { color: var(--primary-soft-text); }
 .dock-btn.active .dock-icon { background: var(--primary-soft); color: var(--primary-soft-text); }
 
-/* Bottom Sheet */
 .sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.38); z-index: 100; }
 .m3-bottom-sheet {
   position: fixed;
@@ -462,7 +449,6 @@ input, textarea, select {
 .sheet-head h3 { margin: 0; font-size: 1.04rem; }
 .sheet-body { padding: 10px 14px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
 
-/* Controls */
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; display: flex; justify-content: space-between; }
 .input, .textarea, .select {
@@ -503,7 +489,6 @@ input, textarea, select {
 .ios-card { background: var(--surface); border: 1.5px solid var(--primary); border-radius: 16px; padding: 14px; font-size: 0.88rem; }
 .ios-card p { margin: 6px 0 10px; color: var(--text-muted); }
 
-/* Snackbar */
 .m3-snackbar {
   position: fixed;
   bottom: calc(var(--safe-b) + 86px);
@@ -522,7 +507,6 @@ input, textarea, select {
   text-overflow: ellipsis;
 }
 
-/* Dialog */
 .dialog-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 7000; display: grid; place-items: center; padding: 16px; }
 .m3-dialog { width: 100%; max-width: 340px; background: var(--surface); border-radius: 22px; padding: 20px; box-shadow: var(--shadow-lg); }
 .m3-dialog h3 { margin: 0 0 8px; }
