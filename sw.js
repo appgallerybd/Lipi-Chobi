@@ -1,13 +1,10 @@
-const CACHE_NAME = 'lipichobi-m3-v2.0.0';
+const CACHE_NAME = 'lipichobi-m3-v2.1.0';
 const CORE_ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
-  './manifest.webmanifest',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg',
-  './icons/icon-maskable.svg'
+  './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (event) => {
@@ -34,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
-  // Google Fonts / Maateen SolaimanLipi CDN ক্যাশ-ফার্স্ট
   if (
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||
@@ -57,7 +53,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // লোকাল ফাইল: stale-while-revalidate
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
