@@ -7,6 +7,8 @@
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const haptic = (ms = 10) => { try { navigator.vibrate?.(ms); } catch {} };
 
+  const FALLBACK_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230f766e'/%3E%3C/svg%3E";
+
   const BUILTIN_FONTS = [
     { label: 'সুলাইমান লিপি (SolaimanLipi)', value: "'SolaimanLipi', 'Hind Siliguri', sans-serif" },
     { label: 'Hind Siliguri', value: "'Hind Siliguri', sans-serif" },
@@ -105,7 +107,6 @@
   const viewport = $('#canvasViewport');
   const wrapper = $('#canvasWrapper');
 
-  /* ---------------- Helpers ---------------- */
   let toastT = null;
   function toast(msg) {
     const el = $('#toast');
@@ -155,7 +156,7 @@
       const face = new FontFace(name, buffer);
       await face.load();
       document.fonts.add(face);
-    } catch { /* ignore */ }
+    } catch {}
   }
 
   function getImageObj(src) {
@@ -344,7 +345,6 @@
     c.clearRect(0, 0, proj.width * sc, proj.height * sc);
     c.scale(sc, sc);
 
-    // Background
     if (proj.bg.type === 'color') {
       c.fillStyle = proj.bg.color || '#ffffff';
       c.fillRect(0, 0, proj.width, proj.height);
@@ -359,7 +359,6 @@
       c.fillRect(0, 0, proj.width, proj.height);
     }
 
-    // Layers
     for (const l of proj.layers) {
       if (!l.visible) continue;
       c.save();
@@ -841,7 +840,7 @@
     }
     list.innerHTML = projs.map((p) => `
       <article class="project-card">
-        <img class="project-thumb" src="${p.thumbnail || './icons/icon-192.svg'}" alt="${escapeHtml(p.title)}" data-open="${p.id}" />
+        <img class="project-thumb" src="${p.thumbnail || FALLBACK_THUMB}" alt="${escapeHtml(p.title)}" data-open="${p.id}" />
         <div class="project-meta">
           <div class="project-meta-text" data-open="${p.id}">
             <strong>${escapeHtml(p.title)}</strong>
